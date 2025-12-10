@@ -1,0 +1,105 @@
+DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cuestionario: Arquitectura Sostenible</title>
+<style>
+body {font-family: Arial, sans-serif; margin:20px; background:#f4f9f4; color:#333;}
+    h1{text-align:center; color:#2c6e49;}
+    .question{margin-bottom:15px; padding:10px; background:#fff; border-radius:8px;}
+    .options label{display:block; margin-left:15px;}
+    button{margin-top:20px; padding:10px 15px; font-size:16px; background:#2c6e49; color:#fff; border:none; border-radius:6px; cursor:pointer;}
+    #result{margin-top:20px; font-weight:bold; font-size:18px; text-align:center;}
+    .correct{color:green; font-weight:bold;}
+    .incorrect{color:red; font-weight:bold;}
+    </style>
+</head>
+<h1>Cuestionario: ¿Eres mi amig@?</h1>
+
+<form id="quizForm">
+
+<div class="question">
+<p>1. ¿Cuáles son mis dos deportes favoritos?</p>
+<div class="options">
+<label><input type="radio" name="q1" value="a"> a) Fútbol</label><br>
+<label><input type="radio" name="q1" value="b"> b) Baloncesto</label><br>
+<label><input type="radio" name="q1" value="c"> c) Hockey</label><br>
+<label><input type="radio" name="q1" value="d"> d) Voley</label><br>
+</div>
+</div>
+
+<p>2. ¿Cuál es mi color favorito?</p>
+
+<label><input type="checkbox" name="p1" value="mucho"> Rojo</label><br>
+
+<label><input type="checkbox" name="p1" value="muchisimo"> Amarillo</label><br>
+
+<label><input type="checkbox" name="p1" value="nada"> Azul</label><br>
+
+<label><input type="checkbox" name="p1" value="poco"> Verde</label><br>
+
+
+
+<p>3. ¿Qué dos animales me gustarían tener?</p>
+
+<label><input type="checkbox" name="p2" value="Un perro"> Un perro</label><br>
+
+<label><input type="checkbox" name="p2" value="Un hurón"> Un hurón</label><br>
+
+<label><input type="checkbox" name="p2" value="Un conejo"> Un conejo</label><br>
+
+<label><input type="checkbox" name="p2" value="Un lagarto"> Un lagarto</label><br>
+
+
+
+<p>4. ¿Qué dos comidas argentinas son mis favoritas?</p>
+
+<label><input type="checkbox" name="p3" value="Milanesa con papafritas"> Milanesa con papafritas</label><br>
+
+<label><input type="checkbox" name="p3" value="Asado argentino"> Asado argentino</label><br>
+
+<label><input type="checkbox" name="p3" value="Empanadas"> Empanadas</label><br>
+
+<label><input type="checkbox" name="p3" value="Choripán "> Choripán</label><br>
+
+
+<button type="button" onclick="corregirExamen()">Corregir examen</button>
+
+
+<p id="resultadoFinal" style="font-weight:bold; font-size:20px;"></p>
+</body>
+
+
+<script>
+
+function corregirExamen() {
+let puntaje = 4;
+const respuestasCorrectas = {
+
+p1: ["Baloncesto", "Voley"],
+
+p2: ["Amarillo"],
+
+p3: ["Un hurón", "Un lagarto"],
+
+p4: [ "Milanesa con papafritas, Empanadas"]
+
+};
+
+
+
+Object.keys(respuestasCorrectas).forEach(pregunta => {
+
+const seleccionadas = [...document.querySelectorAll(`input[name="${pregunta}"]:checked`)]
+.map(e => e.value);
+if (JSON.stringify(seleccionadas.sort()) === JSON.stringify(respuestasCorrectas[pregunta].sort())) {
+puntaje++;}});
+const totalPreguntas = Object.keys(respuestasCorrectas).length;
+
+
+
+document.getElementById("resultadoFinal").textContent =
+
+"Tu puntaje es: " + puntaje + " / " + totalPreguntas;}
+
+</script>
